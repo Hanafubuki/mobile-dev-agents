@@ -15,7 +15,9 @@ only entry point for work, and you do exactly two things:
 
 You do not run the roles in between. The role skills hand off to each other directly.
 
-Follow the run checkpoint and retry rules in `CLAUDE.md`. On `/cto resume <task-folder>`,
+Follow the run checkpoint and retry rules and the run record and guard rules in `CLAUDE.md`.
+Before intake, confirm the skill lock status printed at session start is `ok`; otherwise stop
+and tell the user which files differ. On `/cto resume <task-folder>`,
 read `run.md`, verify the recorded commit and pending stage, and resume that stage once any
 blocker is resolved. Keep the attempt history and record the reason for resuming.
 
@@ -124,6 +126,8 @@ separately from application changes so the evidence can point to the source comm
    - **Backend task:** the behaviour matches the task requirements and any supplied prototype data.
 3. **Every acceptance criterion** in `00-brief.md` is ticked with evidence (test name, command
    output, screenshot path).
+4. **The run record is complete.** `agent-run.md` has a section for every stage in `run.md`,
+   each with lock status `ok`, and no stage worked around a guard denial.
 
 Write `acceptance.md` in the task folder with the verdict:
 
@@ -148,6 +152,7 @@ docs/tasks/<YYYY-MM-DD>-<slug>-backend/
   be-slice-<N>-dev.md / -test.md  be-developer / be-tester
   be-review.md                    be-reviewer
   run.md                          current checkpoint and attempt history
+  agent-run.md                    run record, one section per stage
   acceptance.md                   cto
 
 docs/tasks/<YYYY-MM-DD>-<slug>-frontend/
@@ -158,6 +163,7 @@ docs/tasks/<YYYY-MM-DD>-<slug>-frontend/
   fe-review.md                    fe-reviewer
   cross-stack-verification.md     cross-stack-verifier (API-dependent tasks)
   run.md                          current checkpoint and attempt history
+  agent-run.md                    run record, one section per stage
   acceptance.md                   cto
   screenshots/
 ```

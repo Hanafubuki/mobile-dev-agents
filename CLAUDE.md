@@ -101,3 +101,18 @@ evidence and prerequisite for resuming, then stop the chain and tell the user. K
 unrelated tasks independent. On resume, check the current diff and source revision
 before reusing evidence. An interrupted running stage must reconcile its existing
 changes and reports before repeating work.
+
+## Run records and guards
+
+Details and the reasoning are in `governance/README.md`.
+
+- At session start the recorder hook prints this session's run log path and the skill lock
+  status. If the status is not `ok`, do no pipeline work: tell the user which files differ.
+- Before each handoff, append this stage's section to `agent-run.md` in the task folder with
+  `.claude/scripts/run_report.py`, passing the role, slice, produced artifacts, test evidence
+  (command and exit code) and any decision the user made. Name the session id in `run.md`.
+- A command the guard blocks is not to be retried in another form (a script, `eval`, another
+  spelling). Record it and ask the user.
+- Never change `.claude/hooks/`, `.claude/scripts/`, `.claude/settings.json` or
+  `.claude/skills.lock.json` as part of a task. Changes to them are separate, human-reviewed
+  pull requests that regenerate the lock.

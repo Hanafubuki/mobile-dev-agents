@@ -1,0 +1,41 @@
+{
+  "version": "0.3.0",
+  "skills": {
+    "be-architect": "bdd9534b8b8f0156bb74d15237030899db7b02e714cf6e2821a626140948d8fa",
+    "be-developer": "36c6796eeb7d37e01c3d30fbde97f043e8dc7f086a25ee2b2f50be3f4129888d",
+    "be-planner": "98799139be41ba0a1e0e0c9ff5978a8361be456a0e88178647e6a1ad6ffb6d9c",
+    "be-reviewer": "8bb5257bc24c711e0236b723f898951e72c88a8b2610e5524b41333005fb3dfc",
+    "be-tester": "efb8f48e2e0b9662db187b61729ca41aa2c86ae1f549a9ca0d27bf6c02287dce",
+    "cross-stack-verifier": "edbcebef250e64daf32e260363ae45acc4fc17888d4c31fd572874d9a7d35ec2",
+    "cto": "5c29c0f0b679fd03699fa2ed45121cedde0f29812ecfebc39f5fec4f1cef5729",
+    "fe-designer": "fa87157f243f59a040cefc42f09ad018205bde7c8b52a7d6a8b3eef1637b6a87",
+    "fe-developer": "3e6066b8718be73c782b4aabb2ddae4bc91d08cba18f67701dd2844a94e8de77",
+    "fe-planner": "b7936adfe71600b8a1ff48ec46a2b25d86005d7ad105f260b961c150072d08a4",
+    "fe-reviewer": "21bb22fe435528a98914def943c39adf7480d0e0082c871b4dab4e23127c19eb",
+    "fe-tester": "f7f44b365bf3f474c7844276db8ea333769e4e1e89ebfe1bafff5ab4a28b6c80"
+  },
+  "files": {
+    "skills/be-architect/SKILL.md": "943941f067a3850fc0701764b83bf741f610c0ba72131597e3dccd2ffdad4462",
+    "skills/be-developer/SKILL.md": "4a8ffda79a21ea403cedfd692d791b171edd7c2a2b8c6fd486f4b5f3232a8980",
+    "skills/be-planner/SKILL.md": "fade4ea503c9a54d50564079d6748e2034c0073f7f93b99eb36439349309f55c",
+    "skills/be-reviewer/SKILL.md": "d27f902b6f3c2b158f8ed229bd6ba63e2e7ec772ac8d3abeac3fbc779e859200",
+    "skills/be-tester/SKILL.md": "94ec975cf4f378360c1ac7c0006731da7aa1a8f8e5d3d42de90a0a9c36ff91c8",
+    "skills/cross-stack-verifier/SKILL.md": "b7d8156a394926e568331bb5af24bc75ae064c9e46297bedd46546136fb70ffc",
+    "skills/cto/SKILL.md": "483b1f0153857bfb88ea0f61defce70047355eb8ea50b428d137570c16c7f1a7",
+    "skills/fe-designer/SKILL.md": "967892d95ca8dd076f7d9277e47341b97fca8c7c860a2ce4d07db4f3131a9cac",
+    "skills/fe-developer/SKILL.md": "67724ce4ad0a32e2f23809bb89fc1812a3de29a4ef92a784b87cc7b1b701d926",
+    "skills/fe-planner/SKILL.md": "66213017dd670efc9f02bd7ae5e692f776f97ba6a0a7de9f908bee7f9a595470",
+    "skills/fe-reviewer/SKILL.md": "5648882939c01a57522be50b363f9dcc0591d7181315561701c7e5ff5e29a0d2",
+    "skills/fe-tester/SKILL.md": "994bf89490506c8e9a73e0be24bfa496d1971a42d076bf1f036403b232503af2",
+    "stacks/README.md": "e9f96a563144fd6dc3bbe13de699ed88a82c86d4036ba498f9c9beaae40fef4e",
+    "stacks/backend/laravel.md": "9e35e049c13cf73707a9780a7fb19392e6eb9f70c6ecb92ccf7d5571d3bf6363",
+    "stacks/frontend/react-native.md": "c8a6db4428ee174e2e9e90495cac18087240aa871cf4d143ed98e9cf20ae9253",
+    "hooks/guard-rules.json": "a55c8e4f8068a61ac5d6be1b7863cbc2f27d06241abffc97c7b8a21734d076b1",
+    "hooks/guard_commands.py": "ae897001a893967aab3cd45ff1c1598e09aeaca6b51b54414c328243a833af2d",
+    "hooks/record_run.py": "e7c089065abe3d87cc5c17264836b94d7981dd0e89e32af972112222892d3c4d",
+    "hooks/runlog.py": "a3e85bb23f2980dedf5b634b1be4e31c38f23f0e92b65e368dad3256e0047146",
+    "hooks/skill_lock.py": "71951363ff8551bea2d15def5765fbbd3864825e8a4827c292bf8c1359698ed1",
+    "scripts/build_plugin.py": "b0e62c85b479fbda904dbdf2c90a350fc35371b645bd5715c467453d271b6db5",
+    "scripts/run_report.py": "32c7fe93e838abb16386c3ecb15510a57a22c79569b6ffdedc3c8fb0ea9e3804"
+  }
+}
