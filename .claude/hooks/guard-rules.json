@@ -1,0 +1,42 @@
+{
+  "_comment": "Shell commands the PreToolUse guard rejects. Each pattern is a case-insensitive Python regex searched in the full Bash command. allow_if lets a matching command through when it also matches that regex. Tune the list per project; it is a tripwire, not a sandbox.",
+  "rules": [
+    {
+      "id": "artisan-production",
+      "reason": "Artisan against production (or forced past the production prompt) is not allowed for agents.",
+      "pattern": "artisan\\b.*(--env[= ]?['\"]?prod|--force\\b)|\\bAPP_ENV=['\"]?prod"
+    },
+    {
+      "id": "artisan-destructive",
+      "reason": "Wiping or rebuilding a database from the CLI is not allowed outside the testing environment.",
+      "pattern": "artisan\\s+(db:wipe|migrate:(fresh|reset|refresh|rollback))\\b",
+      "allow_if": "--env[= ]?['\"]?testing\\b"
+    },
+    {
+      "id": "composer-run-scripts",
+      "reason": "Running arbitrary Composer scripts or binaries is not allowed; use the commands in the Project profile.",
+      "pattern": "\\bcomposer\\s+(run-script|run|exec)\\b"
+    },
+    {
+      "id": "composer-install-scripts",
+      "reason": "Composer install, update and require must run with --no-scripts so package scripts cannot execute.",
+      "pattern": "\\bcomposer\\s+(install|update|require|create-project)\\b",
+      "allow_if": "--no-scripts\\b"
+    },
+    {
+      "id": "credential-files",
+      "reason": "Reading credential files is not allowed.",
+      "pattern": "(^|[\\s/'\"=<])(\\.env(\\.(?!example\\b|testing\\b)[\\w.-]+)?|\\.npmrc|\\.pypirc|\\.netrc|auth\\.json|id_(rsa|ed25519|ecdsa)[\\w.]*|credentials(\\.json)?)(['\"\\s;|&>)]|$)|~/\\.(ssh|aws|gnupg|config/gcloud|kube|docker)\\b"
+    },
+    {
+      "id": "credential-commands",
+      "reason": "Printing tokens, keychain secrets or the whole environment is not allowed.",
+      "pattern": "^\\s*(printenv|env|set|export\\s+-p)\\s*($|[|;&>])|\\b(gh\\s+auth\\s+token|gcloud\\s+auth\\s+(print-access-token|print-identity-token)|aws\\s+configure\\s+get|security\\s+find-(generic|internet)-password|eas\\s+secret:list)\\b"
+    },
+    {
+      "id": "destructive-sql",
+      "reason": "Destructive database statements are not allowed.",
+      "pattern": "\\b(drop\\s+(database|schema|table)|truncate\\s+(table\\s+)?\\w+|delete\\s+from\\s+\\w+\\s*(;|['\"]|$))|\\b(mysqladmin\\s+.*\\bdrop|dropdb)\\b|\\bflushall\\b|\\bflushdb\\b"
+    }
+  ]
+}

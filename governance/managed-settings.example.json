@@ -1,0 +1,52 @@
+{
+  "strictKnownMarketplaces": [
+    {
+      "source": "github",
+      "repo": "your-org/claude-marketplace",
+      "ref": "v1.0.0"
+    }
+  ],
+  "extraKnownMarketplaces": {
+    "your-org-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "your-org/claude-marketplace",
+        "ref": "v1.0.0"
+      },
+      "autoUpdate": false
+    }
+  },
+  "enabledPlugins": {
+    "mobile-dev-agents@your-org-marketplace": true
+  },
+  "disableSideloadFlags": true,
+  "strictPluginOnlyCustomization": [
+    "skills",
+    "hooks"
+  ],
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [
+    {
+      "serverUrl": "https://mcp.your-org.example/mcp"
+    }
+  ],
+  "disableSkillShellExecution": true,
+  "permissions": {
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(./**/.env.production)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_METRICS_EXPORTER": "otlp",
+    "OTEL_LOGS_EXPORTER": "otlp",
+    "OTEL_EXPORTER_OTLP_PROTOCOL": "grpc",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "https://otel-collector.your-org.example:4317",
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_RESOURCE_ATTRIBUTES": "service.name=mobile-dev-agents,deployment.environment=dev"
+  }
+}

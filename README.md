@@ -31,6 +31,21 @@ CLAUDE.md                         Project template: the Project profile every sk
     README.md                     How to add a stack guide
     backend/laravel.md            Laravel layout, idioms, tests, commands
     frontend/react-native.md      React Native layout, idioms, tests, commands
+  hooks/
+    guard_commands.py             Blocks risky shell commands (rules in guard-rules.json)
+    record_run.py                 Logs every session event to .agent-runs/<session>.jsonl
+    skill_lock.py                 Content-hash lock for skills, stacks, hooks and scripts
+  scripts/
+    run_report.py                 Turns a session log into a section of agent-run.md
+    build_plugin.py               Packages everything as a Claude Code plugin
+  settings.json                   Wires the hooks and denies reading credential files
+  skills.lock.json                SHA-256 of every locked file, checked at session start
+governance/
+  README.md                       Distribution, supply-chain controls, run records
+  observability.md                OpenTelemetry setup and pipeline signals
+  managed-settings.example.json   Org policy: approved marketplace and MCP servers, telemetry
+  marketplace.example.json        Marketplace entry pinned to a tag and commit
+evaluation/                       Benchmark the pipeline against a single agent
 ```
 
 ## How it works
@@ -103,6 +118,18 @@ After resolving the blocker, use `/cto resume <task-folder>`.
 A frontend-only task can use an existing API reference or declare that it has no API
 work. A plain ticket uses its brief and the app's design system as the design source.
 
+### Run records, guards and telemetry
+
+Every session is logged by hooks, and every stage appends a section to `agent-run.md` in its
+task folder with six fields: role and model, skill source and version (with content hashes),
+declared permissions and writable roots, tools requested, run and denied, artifacts and test
+evidence, and human decision points. A `PreToolUse` guard blocks production Artisan, unrestricted
+Composer scripts, credential reads and destructive database commands, and a content-hash lock
+stops the pipeline when a skill or guard changed without review. Claude Code's OpenTelemetry
+export adds live cost, token and tool-decision data per skill. See
+[governance/README.md](governance/README.md) and
+[governance/observability.md](governance/observability.md).
+
 ### Standards
 
 - **Backend**: DDD layering (Domain / Application / Infrastructure / Interface), DTOs at every
@@ -130,6 +157,10 @@ in separate worktrees.
    cp /tmp/mobile-dev-agents/CLAUDE.md .   # or merge it into your existing CLAUDE.md
    ```
 
+   This brings the hooks and `settings.json` too. If the project already has a
+   `.claude/settings.json`, merge the `hooks` and `permissions.deny` entries into it. Python 3 is
+   required for the hooks.
+
 2. **Fill in the Project profile** in `CLAUDE.md`. Replace every `{{PLACEHOLDER}}`: app name,
    where the mobile app and backend live, which stack guides apply, where prototypes are kept,
    the phone widths you support, and the commands for scoped tests, full tests, lint, type check
@@ -141,12 +172,29 @@ in separate worktrees.
    its five sections, as described in [`.claude/stacks/README.md`](.claude/stacks/README.md).
 
 4. **Add project rules** to the "Project-specific rules" section of `CLAUDE.md`, or delete it.
+   Add stack-specific guard rules to `.claude/hooks/guard-rules.json` if your stack is not
+   Laravel.
 
-5. **Start work** by giving the CTO a task or a prototype:
+5. **Lock the reviewed files** and commit the lock. Re-run this whenever you change a skill,
+   stack guide, hook or script, and run `verify` in CI:
+
+   ```sh
+   python3 .claude/hooks/skill_lock.py generate --version 1.0.0
+   ```
+
+6. **Start work** by giving the CTO a task or a prototype:
 
    ```
    /cto Build the app from the prototype in docs/prototypes/onboarding/
    ```
+
+### Many projects: install it as a plugin
+
+Instead of copying, an organization can build the pipeline as a Claude Code plugin, publish it
+through its own plugin marketplace pinned to a tag and commit, and require it with managed
+settings that also allow only approved MCP servers. MCP servers cannot distribute skills
+themselves, so the plugin marketplace is the central channel. See
+[governance/README.md](governance/README.md#distribution-a-plugin-marketplace-not-an-mcp-server).
 
 ### Project without a backend (or without an app)
 

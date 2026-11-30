@@ -1,0 +1,18 @@
+{
+  "name": "your-org-marketplace",
+  "owner": {
+    "name": "Your Org Platform Team"
+  },
+  "plugins": [
+    {
+      "name": "mobile-dev-agents",
+      "description": "CTO-led backend and mobile delivery pipeline with command guards and run records.",
+      "source": {
+        "source": "github",
+        "repo": "your-org/mobile-dev-agents-plugin",
+        "ref": "v1.0.0",
+        "sha": "0000000000000000000000000000000000000000"
+      }
+    }
+  ]
+}
